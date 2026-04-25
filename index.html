@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Defender - Space Shooter Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>NEON DEFENDER</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="label">SCORE</span>
+                    <span id="score" class="value">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">LEVEL</span>
+                    <span id="level" class="value">1</span>
+                </div>
+                <div class="stat">
+                    <span class="label">LIVES</span>
+                    <span id="lives" class="value">3</span>
+                </div>
+                <div class="stat">
+                    <span class="label">HIGH</span>
+                    <span id="highScore" class="value">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        
+        <div class="game-controls">
+            <button id="startBtn" class="btn neon-btn">START GAME</button>
+            <button id="pauseBtn" class="btn neon-btn" disabled>PAUSE</button>
+            <button id="soundBtn" class="btn neon-btn">🔊 SOUND</button>
+            <button id="achievementsBtn" class="btn neon-btn">🏆 ACHIEVEMENTS</button>
+            <button id="helpBtn" class="btn neon-btn">❓ HELP</button>
+            <div class="controls-info">
+                <p><strong>Controls:</strong> Arrow Keys or WASD to move, Space to shoot</p>
+            </div>
+        </div>
+        
+        <div class="game-over-screen" id="gameOverScreen" style="display: none;">
+            <h2>GAME OVER</h2>
+            <p>Final Score: <span id="finalScore">0</span></p>
+            <p>Level Reached: <span id="finalLevel">1</span></p>
+            <p>High Score: <span id="gameOverHighScore">0</span></p>
+            <button id="restartBtn" class="btn neon-btn">PLAY AGAIN</button>
+        </div>
+        
+        <div class="power-up-indicator">
+            <div id="powerUpStatus" class="power-up-text"></div>
+        </div>
+    </div>
+    
+    <div class="achievements-screen" id="achievementsScreen" style="display: none;">
+        <h2>ACHIEVEMENTS</h2>
+        <div class="achievements-progress">
+            <span id="achievementsProgress">0/12 Unlocked</span>
+        </div>
+        <div class="achievements-list" id="achievementsList"></div>
+        <button id="closeAchievementsBtn" class="btn neon-btn">CLOSE</button>
+    </div>
+    
+    <div class="help-screen" id="helpScreen" style="display: none;">
+        <h2>HOW TO PLAY</h2>
+        <div class="help-content">
+            <div class="help-section">
+                <h3>🎮 CONTROLS</h3>
+                <p><strong>Movement:</strong> Arrow Keys or WASD</p>
+                <p><strong>Shoot:</strong> Spacebar</p>
+                <p><strong>Pause:</strong> Click PAUSE button</p>
+            </div>
+            
+            <div class="help-section">
+                <h3>👾 ENEMIES</h3>
+                <p><span class="enemy-indicator basic">■</span> <strong>Basic:</strong> Standard enemy (10 points)</p>
+                <p><span class="enemy-indicator fast">●</span> <strong>Fast:</strong> Quick movement (20 points)</p>
+                <p><span class="enemy-indicator heavy">▲</span> <strong>Heavy:</strong> Takes 3 hits (30 points)</p>
+                <p><span class="enemy-indicator boss">◆</span> <strong>Boss:</strong> Appears every 5 levels (500 points)</p>
+            </div>
+            
+            <div class="help-section">
+                <h3>⚡ POWER-UPS</h3>
+                <p><span class="power-up-indicator-color" style="background: #00ffff;">■</span> <strong>Triple Shot:</strong> Fire 3 bullets</p>
+                <p><span class="power-up-indicator-color" style="background: #ff00ff;">■</span> <strong>Rapid Fire:</strong> Increased fire rate</p>
+                <p><span class="power-up-indicator-color" style="background: #ffff00;">■</span> <strong>Power Shot:</strong> Double damage</p>
+                <p><span class="power-up-indicator-color" style="background: #00ff00;">■</span> <strong>Shield:</strong> Temporary invulnerability</p>
+                <p><span class="power-up-indicator-color" style="background: #ff0000;">■</span> <strong>Health:</strong> Restore one life</p>
+            </div>
+            
+            <div class="help-section">
+                <h3>🎯 TIPS</h3>
+                <p>• Focus on dodging enemy bullets</p>
+                <p>• Collect power-ups strategically</p>
+                <p>• Heavy enemies give more points</p>
+                <p>• Use screen edges for maneuvering</p>
+                <p>• Save shields for emergencies</p>
+                <p>• Build combos for higher scores</p>
+            </div>
+            
+            <div class="help-section">
+                <h3>🏆 ACHIEVEMENTS</h3>
+                <p>Complete challenges to unlock achievements!</p>
+                <p>Click the ACHIEVEMENTS button to view your progress.</p>
+            </div>
+        </div>
+        <button id="closeHelpBtn" class="btn neon-btn">CLOSE</button>
+    </div>
+    
+    <div class="mobile-controls">
+        <div class="touch-joystick" id="touchJoystick">
+            <div class="touch-joystick-knob" id="joystickKnob"></div>
+        </div>
+        <div class="touch-fire-button" id="touchFireButton">🔥</div>
+    </div>
+    
+    <script src="audio.js"></script>
+    <script src="achievements.js"></script>
+    <script src="mobile.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
